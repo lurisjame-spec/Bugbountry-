@@ -1,0 +1,53 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Primary Cyber-Ops Palette (Emerald & Electric Cyan on Deep Obsidian)
+val CyberEmerald = Color(0xFF00D992)
+val CyberEmeraldDark = Color(0xFF00A870)
+val CyberEmeraldContainer = Color(0xFF073B2B)
+val OnCyberEmerald = Color(0xFF002116)
+val OnCyberEmeraldContainer = Color(0xFF7AF8C4)
+
+val ElectricCyan = Color(0xFF38BDF8)
+val ElectricCyanContainer = Color(0xFF0B354D)
+val OnElectricCyan = Color(0xFF001E2E)
+val OnElectricCyanContainer = Color(0xFFBBE9FF)
+
+val AmberAlert = Color(0xFFF59E0B)
+val AmberAlertContainer = Color(0xFF422A00)
+val OnAmberAlert = Color(0xFF261700)
+val OnAmberAlertContainer = Color(0xFFFFDF9E)
+
+val CrimsonError = Color(0xFFEF4444)
+val CrimsonErrorContainer = Color(0xFF4D1014)
+val OnCrimsonError = Color(0xFFFFFFFF)
+val OnCrimsonErrorContainer = Color(0xFFFFDAD6)
+
+// Dark Surfaces (Obsidian Security Terminal)
+val ObsidianBg = Color(0xFF090F1A)
+val ObsidianSurface = Color(0xFF0F1726)
+val ObsidianSurfaceVariant = Color(0xFF172236)
+val ObsidianSurfaceHigh = Color(0xFF1F2D45)
+val ObsidianOutline = Color(0xFF2D3F5E)
+val ObsidianOutlineVariant = Color(0xFF1E2B42)
+val TextPrimaryDark = Color(0xFFEAF2FA)
+val TextSecondaryDark = Color(0xFF9FB2CC)
+
+// Light Surfaces (Clean Technical Blueprint)
+val LightBg = Color(0xFFF4F7FB)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceVariant = Color(0xFFE8EEF6)
+val LightPrimary = Color(0xFF007A52)
+val LightPrimaryContainer = Color(0xFFC5F8DF)
+val LightOnPrimaryContainer = Color(0xFF002115)
+val LightSecondary = Color(0xFF026AA7)
+val LightSecondaryContainer = Color(0xFFD5EEFF)
+val LightOnSecondaryContainer = Color(0xFF001E30)
+val LightTertiary = Color(0xFFB45309)
+val LightTertiaryContainer = Color(0xFFFEF3C7)
+val LightOnTertiaryContainer = Color(0xFF451A03)
+val LightOutline = Color(0xFFCBD5E1)
+val LightOutlineVariant = Color(0xFFE2E8F0)
+val TextPrimaryLight = Color(0xFF0F172A)
+val TextSecondaryLight = Color(0xFF475569)

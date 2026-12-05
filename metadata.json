@@ -1,0 +1,6 @@
+{
+  "name": "Bug Bounty Learning Assistant",
+  "description": "A comprehensive Burmese and English bug bounty learning companion built on Nahamsec Stream Interview Notes #22, with all 10 flowchart lessons, tool library, interactive quizzes, authorized practice labs, bug report notebook, PDF export, Cloud Firestore sync, and a Gemini-powered Burmese AI Tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

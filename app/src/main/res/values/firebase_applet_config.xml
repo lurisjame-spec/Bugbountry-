@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-bugbount-de0ceab1-b4fb-42e1-98ab-eef7f034cc1e</string>
+    <string name="recaptcha_site_key" translatable="false">6Lca3T8uAAAAALeHmXQ0EYvasaUUiF6fxLqwz1TH</string>
+</resources>

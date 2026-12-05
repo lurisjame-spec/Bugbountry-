@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Cyber Shield -->
+    <path
+        android:fillColor="#00E5A3"
+        android:pathData="M54,23 L78,32 V52 C78,67.8 67.8,80.2 54,85.5 C40.2,80.2 30,67.8 30,52 V32 Z" />
+    <!-- Inner Dark Shield Core -->
+    <path
+        android:fillColor="#0B1524"
+        android:pathData="M54,28.5 L72.5,35.5 V51.5 C72.5,64.2 64.5,74.2 54,78.8 C43.5,74.2 35.5,64.2 35.5,51.5 V35.5 Z" />
+    <!-- Bug Body & Antennae -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M48,40 L45,36 L47,34.5 L50.5,39 C51.6,38.7 52.8,38.5 54,38.5 C55.2,38.5 56.4,38.7 57.5,39 L61,34.5 L63,36 L60,40 C62.4,41.6 64,44.2 64,47.2 V57.5 C64,63 59.5,67.5 54,67.5 C48.5,67.5 44,63 44,57.5 V47.2 C44,44.2 45.6,41.6 48,40 Z" />
+    <!-- Bug Legs & Center Line -->
+    <path
+        android:fillColor="#0B1524"
+        android:pathData="M52.8,46.5 H55.2 V64.5 H52.8 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M39,46 H44 V48.5 H39 Z M64,46 H69 V48.5 H64 Z M38,53 H44 V55.5 H38 Z M64,53 H70 V55.5 H64 Z M39.5,60 H44.5 V62.5 H39.5 Z M63.5,60 H68.5 V62.5 H63.5 Z" />
+</vector>
