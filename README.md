@@ -1,6 +1,6 @@
 # Bug Bounty Learning Assistant
 
-A complete offline-capable & cloud-synced Android learning companion built in **Kotlin + Jetpack Compose (MVVM)**, converting every step, branch, tool, plugin, and learning tip from **Nahamsec Stream Interview Notes #22 (Cosmin / `inhibitor181`)** into structured lessons in **Burmese (Myanmar)** while retaining standard English security terminology.
+A complete offline-capable Android learning companion built in **Kotlin + Jetpack Compose (MVVM + Room)**, converting every step, branch, tool, plugin, and learning tip from **Nahamsec Stream Interview Notes #22 (Cosmin / `inhibitor181`)** into structured lessons in **Burmese (Myanmar)** while retaining standard English security terminology.
 
 ---
 
@@ -22,10 +22,10 @@ A complete offline-capable & cloud-synced Android learning companion built in **
    - Pinch-to-zoom original **Nahamsec Notes #22** diagram viewer
    - **Tool Library** (18 recon tools & Burp extensions with copyable setup/usage commands + official GitHub repository links)
    - **7 Authorized Practice Labs** with answer verification & Burmese explanations
-   - **12-Question Interactive Quiz** with module filtering & score persistence
-   - **Bug Report Notebook & Study Notes** with one-tap **PDF Export & Share**
+   - **12-Question Interactive Quiz** with module filtering & local score history
+   - **Bug Report Notebook & Study Notes** stored locally in Room DB with one-tap **PDF Export & Share**
 3. **Dual-Mode Burmese Gemini AI Tutor**
-   - **Built-in Firebase AI Logic** (`Firebase.ai` + App Check) requiring zero user API keys
+   - **Built-in Gemini AI (Firebase AI Logic)** requiring zero user API keys or login
    - **Personal Gemini API Key Mode** supporting both **Free Tier** and **Paid / Billing-Enabled** keys encrypted locally with **Android Keystore (AES-256-GCM)**, model selection, connection & quota testing (`HTTP 429` / `401` / `403` / `404` guidance), and one-tap key replacement or clearing.
 
 ---
@@ -46,5 +46,5 @@ A complete offline-capable & cloud-synced Android learning companion built in **
 
 ## Security & Configuration Notes
 - **Never commit private API keys** to Git or `.env`. Personal user Gemini API keys are entered inside the app's **Settings** screen and encrypted in hardware-backed **Android Keystore**.
-- **Google Sign-In & Cloud Sync:** Progress, bookmarks, study notes, quiz attempts, and bug reports sync per authenticated Google user to Cloud Firestore under strict owner-only security rules (`users/{userId}/...`).
+- **On-Device Storage Only:** No login or cloud database is used; all progress, bookmarks, study notes, quiz attempts, and bug reports are persisted privately in on-device Room SQLite.
 - **Release Signing in GitHub Actions:** Add `KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` to GitHub Repository **Secrets** to enable automated Release APK & AAB signing in `.github/workflows/android.yml`.

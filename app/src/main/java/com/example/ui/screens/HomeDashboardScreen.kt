@@ -61,7 +61,6 @@ import com.example.ui.viewmodel.DashboardUiState
 @Composable
 fun HomeDashboardScreen(
     uiState: DashboardUiState,
-    displayName: String,
     onToggleDarkMode: (Boolean) -> Unit,
     onSelectDifficulty: (DifficultyLevel?) -> Unit,
     onOpenFlowchartImage: () -> Unit,
@@ -106,12 +105,12 @@ fun HomeDashboardScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "NAHMASEC #22 • COSMIN NOTES",
+                            text = "NAHAMSEC #22 • COSMIN NOTES",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "မင်္ဂလာပါ, ${displayName.substringBefore(" ").ifBlank { "Hunter" }}",
+                            text = "မင်္ဂလာပါ, Bug Hunter",
                             style = MaterialTheme.typography.headlineMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis

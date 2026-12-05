@@ -408,7 +408,7 @@ fun InteractiveQuizScreen(
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                     Text(
-                                        text = "ရမှတ်ကို Room နှင့် Cloud Firestore သို့ သိမ်းဆည်းပြီးပါပြီ။",
+                                        text = "ရမှတ်ကို Device Storage (Room DB) ထဲသို့ သိမ်းဆည်းပြီးပါပြီ။",
                                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = MyanmarBodyFontFamily),
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )

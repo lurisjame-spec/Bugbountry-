@@ -27,17 +27,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -50,15 +47,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ai.GeminiTutorService
-import com.example.auth.authStateFlow
-import com.example.auth.signOut
 import com.example.data.curriculum.CurriculumCatalog
 import com.example.data.local.AppDatabase
-import com.example.data.remote.CloudSyncRepository
+import com.example.data.local.LocalRepository
 import com.example.security.AppPreferencesState
 import com.example.security.SecureApiKeyStore
 import com.example.security.configureAppCheck
-import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.FlowchartViewerScreen
 import com.example.ui.screens.HomeDashboardScreen
 import com.example.ui.screens.InteractiveQuizScreen
@@ -73,10 +67,6 @@ import com.example.ui.theme.BugBountyTheme
 import com.example.ui.viewmodel.MainViewModel
 import com.example.ui.viewmodel.SyncBannerState
 import com.example.ui.viewmodel.TutorViewModel
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FirebaseFirestore
 
 const val ROUTE_HOME = "home"
 const val ROUTE_ROADMAP = "roadmap"
@@ -107,7 +97,7 @@ private val TOP_LEVEL_TABS = listOf(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Must configure Firebase App Check before enableEdgeToEdge / setContent / ViewModels.
+        // Must configure Firebase App Check before enableEdgeToEdge / setContent / ViewModels for Gemini AI Logic.
         configureAppCheck(this, intent)
         enableEdgeToEdge()
 
@@ -117,56 +107,33 @@ class MainActivity : ComponentActivity() {
             val prefs by keyStore.preferencesFlow.collectAsStateWithLifecycle(
                 initialValue = AppPreferencesState()
             )
-            val currentUser by Firebase.auth.authStateFlow()
-                .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
 
             BugBountyTheme(darkTheme = prefs.darkMode) {
-                val user = currentUser
-                if (user == null) {
-                    AuthScreen(onAuthSuccess = {})
-                } else {
-                    key(user.uid) {
-                        AuthenticatedAppShell(
-                            user = user,
-                            keyStore = keyStore
-                        )
-                    }
-                }
+                BugBountyLearningApp(keyStore = keyStore)
             }
         }
     }
 }
 
 @Composable
-private fun AuthenticatedAppShell(
-    user: FirebaseUser,
+private fun BugBountyLearningApp(
     keyStore: SecureApiKeyStore
 ) {
-    val context = LocalContext.current
-    val appContext = context.applicationContext
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+    val appContext = LocalContext.current.applicationContext
 
     val mainViewModel: MainViewModel = viewModel(
-        key = "main_${user.uid}",
         factory = viewModelFactory {
             initializer {
-                val dbId = appContext.getString(R.string.firestore_database_id)
-                val firestore = FirebaseFirestore.getInstance(dbId)
-                val localDb = AppDatabase.getInstance(appContext)
-                val repo = CloudSyncRepository(db = firestore, localDb = localDb)
+                val repo = LocalRepository(AppDatabase.getInstance(appContext))
                 MainViewModel(
-                    syncRepository = repo,
-                    keyStore = keyStore,
-                    currentUserId = user.uid,
-                    displayName = user.displayName ?: user.email ?: "Bug Hunter"
+                    localRepository = repo,
+                    keyStore = keyStore
                 )
             }
         }
     )
 
     val tutorViewModel: TutorViewModel = viewModel(
-        key = "tutor_${user.uid}",
         factory = viewModelFactory {
             initializer {
                 TutorViewModel(geminiTutorService = GeminiTutorService(keyStore))
@@ -255,7 +222,6 @@ private fun AuthenticatedAppShell(
                     composable(ROUTE_HOME) {
                         HomeDashboardScreen(
                             uiState = uiState,
-                            displayName = user.displayName ?: user.email ?: "Hunter",
                             onToggleDarkMode = mainViewModel::setDarkMode,
                             onSelectDifficulty = mainViewModel::setDifficultyFilter,
                             onOpenFlowchartImage = { navController.navigate(ROUTE_FLOWCHART) },
@@ -363,9 +329,6 @@ private fun AuthenticatedAppShell(
                     composable(ROUTE_SETTINGS) {
                         SettingsScreen(
                             preferences = uiState.preferences,
-                            userEmail = user.email.orEmpty(),
-                            userId = user.uid,
-                            cloudSyncError = uiState.cloudSyncError,
                             connectionResult = connectionStatus,
                             isTestingConnection = isTestingConnection,
                             onToggleDarkMode = mainViewModel::setDarkMode,
@@ -390,12 +353,6 @@ private fun AuthenticatedAppShell(
                                 mainViewModel.clearApiKey()
                             },
                             onTestConnection = tutorViewModel::testConnection,
-                            onSignOut = {
-                                signOut(
-                                    credentialManager = credentialManager,
-                                    scope = scope
-                                )
-                            },
                             onBack = { navController.popBackStack() }
                         )
                     }

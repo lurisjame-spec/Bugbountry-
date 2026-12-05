@@ -18,17 +18,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NetworkCheck
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -67,9 +65,6 @@ import com.example.ui.theme.MyanmarBodyFontFamily
 @Composable
 fun SettingsScreen(
     preferences: AppPreferencesState,
-    userEmail: String,
-    userId: String,
-    cloudSyncError: String?,
     connectionResult: ConnectionTestResult?,
     isTestingConnection: Boolean,
     onToggleDarkMode: (Boolean) -> Unit,
@@ -79,7 +74,6 @@ fun SettingsScreen(
     onSaveApiKey: (rawKey: String, tier: GeminiKeyTier) -> Unit,
     onClearApiKey: () -> Unit,
     onTestConnection: () -> Unit,
-    onSignOut: () -> Unit,
     onBack: () -> Unit
 ) {
     var apiKeyInput by remember { mutableStateOf("") }
@@ -99,7 +93,7 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Gemini AI & Account Settings") },
+                title = { Text("Gemini AI & App Settings") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("settings_back_button")) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -140,7 +134,7 @@ fun SettingsScreen(
                                 Text("Gemini AI Engine Mode", style = MaterialTheme.typography.titleMedium)
                             }
                             Text(
-                                text = "App ထဲတွင် Built-in Firebase AI Logic သို့မဟုတ် သင့်ကိုယ်ပိုင် Free / Paid Gemini API Key ကို ရွေးချယ်အသုံးပြုနိုင်သည်။",
+                                text = "App ထဲတွင် Built-in Gemini AI (Key မလိုပါ) သို့မဟုတ် သင့်ကိုယ်ပိုင် Free / Paid Gemini API Key ကို ရွေးချယ်အသုံးပြုနိုင်သည်။",
                                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = MyanmarBodyFontFamily),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -170,7 +164,7 @@ fun SettingsScreen(
                                             Text(mode.label, style = MaterialTheme.typography.titleSmall)
                                             Text(
                                                 text = if (mode == GeminiAuthMode.FIREBASE_AI_LOGIC) {
-                                                    "No API key required • Protected by Firebase App Check"
+                                                    "Built-in Gemini AI • No user API key or login required"
                                                 } else {
                                                     "Use your own Google AI Studio Free or Paid API key"
                                                 },
@@ -399,7 +393,7 @@ fun SettingsScreen(
                     }
                 }
 
-                // 4. Appearance & Cloud Sync / Account
+                // 4. Appearance & Local Storage
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -437,36 +431,21 @@ fun SettingsScreen(
                             }
 
                             Row(
-                                verticalAlignment = Alignment.CenterVertically,
+                                verticalAlignment = Alignment.Top,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Icon(Icons.Filled.CloudSync, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
+                                Icon(Icons.Filled.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                                 Column {
                                     Text(
-                                        text = "Signed in: ${userEmail.ifBlank { userId }}",
+                                        text = "On-Device Storage Only (Room + Keystore)",
                                         style = MaterialTheme.typography.titleSmall
                                     )
                                     Text(
-                                        text = cloudSyncError ?: "Cloud Firestore real-time sync active",
+                                        text = "No cloud database or login required. All lessons, bookmarks, notes, bug reports, and quiz scores remain private on your device.",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = if (cloudSyncError != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                            }
-
-                            Button(
-                                onClick = onSignOut,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                                    contentColor = MaterialTheme.colorScheme.onErrorContainer
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("sign_out_button")
-                            ) {
-                                Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text("Sign Out")
                             }
                         }
                     }

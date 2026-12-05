@@ -56,7 +56,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.local.BugReportEntity
 import com.example.data.local.PersonalNoteEntity
-import com.example.data.remote.ReportSeverity
+import com.example.data.local.ReportSeverity
 import com.example.export.PdfExporter
 import com.example.ui.theme.MyanmarBodyFontFamily
 
@@ -132,7 +132,7 @@ fun NotebookScreen(
                             style = MaterialTheme.typography.headlineSmall
                         )
                         Text(
-                            text = "Cloud-Synced Reports & Notes • PDF Export",
+                            text = "Offline Local Reports & Notes • PDF Export",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
